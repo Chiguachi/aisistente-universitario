@@ -50,15 +50,13 @@
 
     </form>
 
-   <div class="login-failed" *ngIf="!islogin">
-  <p>¡Login incorrecto!</p>
-
-
-</div>
+    <div class="login-failed" *ngIf="mensajeError" role="alert">
+      <p>{{ mensajeError }}</p>
+    </div>
 
     <div class="login-footer">
       <p>¿No tienes una cuenta?
-        <a href="/auth/register">Regístrate aquí</a>
+        <a routerLink="/auth/register">Regístrate aquí</a>
       </p>
     </div>
 

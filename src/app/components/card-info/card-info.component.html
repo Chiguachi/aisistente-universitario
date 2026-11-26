@@ -1,0 +1,10 @@
+<section class="cards">
+
+    <article *ngFor="let berdo of infoBerdo" class="card">
+        <h3>{{berdo.Title}}</h3>
+        <strong>{{berdo.value}}</strong>
+        <button class="btn-card" (click)="enviarInfo(berdo)" type="button">Enviar data</button>
+
+    </article>
+
+</section>

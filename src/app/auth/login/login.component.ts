@@ -1,7 +1,7 @@
 import { Component, OnInit } from '@angular/core';
-import { FormBuilder, FormGroup } from '@angular/forms';
+import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Router } from '@angular/router';
-
+import { AuthService } from '../auth.service';
 
 @Component({
   selector: 'app-login',
@@ -9,63 +9,46 @@ import { Router } from '@angular/router';
   styleUrls: ['./login.component.scss']
 })
 export class LoginComponent implements OnInit{
-
-  //fotmGroup es un tipao de angular
-// para quitar el error en "public formlogin:" le agregamos ! o ? 
   public formlogin!: FormGroup;
-  email: string= "chigua@gmail.com";
-  password: string="chigua23"
-
-  islogin:boolean=true
+  email: string = 'chigua@gmail.com';
+  password: string = 'chigua23';
+  islogin: boolean = true;
+  mensajeError = '';
 
   constructor(
     private fb: FormBuilder,
-    private router:Router
+    private router: Router,
+    private authService: AuthService
   ){}
 
   ngOnInit(): void {
-    // console.log("Estoy en el login"); metodoo propoio que me permite iniciarlizar cuando este en el componente
     this.amrabat_Public();
-
-    
   }
 
-  //Metodo para iniciar el Form
   amrabat_Public=()=>{
     this.formlogin = this.fb.group({
-      email: [""],
-      password: [""]
+      email: ['', [Validators.required, Validators.email]],
+      password: ['', Validators.required]
     })
-    
   }
+
   IniciarSesion(){
-    const data= this.formlogin.value;
-    console.log(data);
-    
-
-
-    
-    if(data.email != this.email || data.password != this.password){
-      //console.log("LOGIN INCORRECTO");
-      this.islogin=false //--> manera de hacerlo
-      //this.islogin= !this.islogin // esto se llama negacion o dato interpolado tambien aqui le invertimos los valores osea true es false o false es true
-
-      setTimeout(() => {
-        this.islogin=true
-      },2000)
+    if (this.formlogin.invalid) {
+      this.formlogin.markAllAsTouched();
+      return;
     }
-    else{
-      // espara crear variables de sesion
-      sessionStorage.setItem('login','true')
 
-      setTimeout(() => {
-        this.router.navigate(['/pages/dashboard'])
-      }, 2000);
-      
+    const data = this.formlogin.value;
+    const ingresoPermitido = this.authService.login(data.email, data.password);
 
+    if (!ingresoPermitido) {
+      this.islogin = false;
+      this.mensajeError = 'Correo o contraseña incorrectos.';
+      return;
     }
-    
-    
+
+    this.islogin = true;
+    this.mensajeError = '';
+    this.router.navigate(['/pages/dashboard']);
   }
-
 }

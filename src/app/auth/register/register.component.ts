@@ -1,6 +1,7 @@
 import { Component, OnInit } from "@angular/core";
 import { FormBuilder, FormGroup, Validators } from "@angular/forms";
 import { Router } from "@angular/router";
+import { AuthService } from "../auth.service";
 
 @Component ({
   selector:"app-register",
@@ -13,10 +14,12 @@ export class RegisterComponent implements OnInit {
   // aqui ponemos la variable que va almacenar el formulario como tal
   public formregister!:FormGroup;
   public mostrarExito:boolean=false;
+  public mensajeError = '';
 
   constructor(
     private fb: FormBuilder,
-    private router:Router
+    private router:Router,
+    private authService: AuthService
   ){}
   
   ngOnInit(): void {
@@ -44,23 +47,25 @@ export class RegisterComponent implements OnInit {
       return;
     }
 
-    //obtenemos los datos 
     const data = this.formregister.value;
 
-    //comparamos las contraseñas
     if(data.password !== data.confirmarPassword){
-      alert("LAS CONTRASÑAS NO COINCIDEN, VUELVE A INTENTARLO");
+      this.mensajeError = "Las contraseñas no coinciden.";
       return;
     }
 
-    //Mostramos los datos en consola
-    console.log("Usuario Registrado: ", {
-      nombre: data.nombre,
+    const registrado = this.authService.register({
+      nombre: data.nombre.trim(),
       email: data.email,
       password: data.password
-
     });
 
+    if (!registrado) {
+      this.mensajeError = "Ya existe una cuenta con ese correo.";
+      return;
+    }
+
+    this.mensajeError = '';
     this.mostrarExito=true
 
     setTimeout(()=> {

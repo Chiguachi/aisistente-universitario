@@ -38,6 +38,7 @@
             </div>
 
             <button type="submit">Registrarse</button>
+            <p class="register-error" *ngIf="mensajeError" role="alert">{{ mensajeError }}</p>
             <p class="login-link"> ya tienes una cuenta?
                 <a routerLink="/auth/login">Iniciar Sesion</a>
             </p>
@@ -51,7 +52,7 @@
                     </svg>
                 </div>
                 <h2>!!! REGISTRO EXITOSO !!!</h2>
-                <P>Tu cuenta fue creada correctamente. <br> te llevamos al inicio de sesion...</P>
+                <P>Tu cuenta fue creada correctamente. <br> Inicia sesión con el correo y contraseña que registraste.</P>
                 <div class="barra-progreso"></div>
         </div>
 

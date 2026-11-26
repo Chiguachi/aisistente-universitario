@@ -1,1 +1,26 @@
-<p>dashboard works!</p>
+ <!-- CONTROL DEL MENÚ -->
+<input type="checkbox" id="menu-toggle">
+
+<!-- Componente de menú lateral
+ ashboard es el padre de este compontente -->
+<app-sidebar></app-sidebar>
+
+
+<!-- ÁREA PRINCIPAL -->
+<div class="main">
+    <!-- Componente header
+     este es un componenete y es el hijo de dashboard -->
+    <app-header></app-header>
+     <!-- CONTENIDO -->
+    <main class="content">
+        <h1>{{titulo}}</h1>
+        <p>Bienvenido a tu panel de control.</p>
+
+        <!--este es el hijo de dashboard osea  que es el papa del compoonente-->
+        <app-card-info [infoBerdo]="data"
+         (enviaAlOnce)="recibeDelHijo($event)"></app-card-info> 
+
+            
+
+    </main>
+</div>
